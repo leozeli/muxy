@@ -756,8 +756,13 @@ impl AppState {
     }
 
     pub fn restart_terminal(&mut self, pane: PaneId) -> Result<PaneId, AppError> {
+        self.pane_tab_mut(pane)?;
+        self.replace_terminal(pane)
+    }
+
+    fn replace_terminal(&mut self, pane: PaneId) -> Result<PaneId, AppError> {
         self.cancel_pending_creation(pane);
-        let tab = self.pane_tab_mut(pane)?;
+        let tab = self.pane_tab_any_mut(pane)?;
         let index = tab
             .panes
             .iter()
@@ -804,7 +809,7 @@ impl AppState {
             .cloned();
         let proxy = self.pane(pane).map(|pane| pane.proxy);
         let command = self.startup_commands.get(&pane).cloned();
-        let id = self.restart_terminal(pane)?;
+        let id = self.replace_terminal(pane)?;
         if let Some(command) = command {
             self.startup_commands.insert(id, command);
         }
@@ -977,6 +982,14 @@ impl AppState {
         project
             .tabs
             .iter_mut()
+            .find(|tab| tab.layout.contains(id))
+            .ok_or(AppError::UnknownPane(id))
+    }
+
+    fn pane_tab_any_mut(&mut self, id: PaneId) -> Result<&mut Tab, AppError> {
+        self.projects
+            .iter_mut()
+            .flat_map(|project| &mut project.tabs)
             .find(|tab| tab.layout.contains(id))
             .ok_or(AppError::UnknownPane(id))
     }

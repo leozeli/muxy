@@ -320,6 +320,14 @@ impl AppModel {
                 );
             });
         }
+        if let Some(input) = self.servers_page.pairing_addresses_input() {
+            input.update(cx, |input, cx| {
+                input.set_style(
+                    muxy_ui::text_input::InputStyle::field(&self.theme, &self.servers_page.metrics),
+                    cx,
+                );
+            });
+        }
         if let Some(view) = &self.composer.view {
             view.update(cx, |view, cx| {
                 view.appearance(self.theme.clone(), self.metrics, cx);
@@ -4220,6 +4228,56 @@ pub(crate) mod tests {
             assert_eq!(leaves.len(), 1);
             assert_ne!(leaves[0], left);
         });
+    }
+
+    #[gpui::test]
+    fn a_stopped_server_renews_a_missing_project_pane_without_error_or_attach(
+        cx: &mut TestAppContext,
+    ) {
+        let directory =
+            std::env::temp_dir().join(format!("muxy-missing-stop-{}", ProjectId::new()));
+        std::fs::create_dir(&directory).expect("folder");
+        let mut state = AppState::bootstrap().expect("state");
+        let home = state.home().id;
+        let project = state
+            .add_project(ServerId::local(), directory.clone())
+            .expect("project");
+        state.open_terminal_tab(project).expect("tab");
+        let pane = state.project(project).expect("project").tabs[0].panes[0].id;
+        let session = SessionId::new(91).expect("ID");
+        state
+            .set_pane_session(pane, Some(session))
+            .expect("session");
+        state.select_project(home).expect("home");
+        std::fs::remove_dir(&directory).expect("remove folder");
+        state.refresh_project_statuses();
+        let (boot, requests) = stub_boot(state);
+        let (view, cx) = cx.add_window_view(|window, cx| AppModel::new(boot, window, cx));
+        view.update(cx, |model, cx| {
+            model.receive((ServerId::local(), 1, Update::Connected(vec![])), cx);
+            acknowledge_catalog(model, cx);
+            model.receive(
+                (
+                    ServerId::local(),
+                    1,
+                    Update::EndReason {
+                        pane,
+                        session,
+                        result: Ok(Some(ExitReason::ServerStopped)),
+                    },
+                ),
+                cx,
+            );
+            assert_eq!(model.error, None);
+            let renewed = model.state.project(project).expect("project").tabs[0].panes[0].id;
+            assert_ne!(renewed, pane);
+            assert_eq!(model.state.pane_session(renewed), None);
+        });
+        assert!(
+            !requests
+                .try_iter()
+                .any(|(_, work)| matches!(work, Work::Attach { .. }))
+        );
     }
 
     #[gpui::test]
