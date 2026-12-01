@@ -161,6 +161,7 @@
 "Additional Prompt" = "Additional Prompt";
 "Additional instructions" = "Additional instructions";
 "Additional prompt" = "Additional prompt";
+"Addresses: %@" = "Addresses: %@";
 "Adds %lld extensions from Muxy 1.x." = "Adds %lld extensions from Muxy 1.x.";
 "Adjust character spacing by pixels or a percentage, such as 10%%." = "Adjust character spacing by pixels or a percentage, such as 10%%.";
 "Adjust mouse wheel scrolling speed." = "Adjust mouse wheel scrolling speed.";
@@ -277,6 +278,7 @@
 "Auto · %@" = "Auto · %@";
 "Auto · None installed" = "Auto · None installed";
 "Auto-hide sidebar" = "Auto-hide sidebar";
+"Automatic (optional IP or host)" = "Automatic (optional IP or host)";
 "Automatic updates are available in installed releases of %@" = "Automatic updates are available in installed releases of %@";
 "Automatic updates are not available on this platform yet." = "Automatic updates are not available on this platform yet.";
 "Automatic updates require a Developer ID signed app" = "Automatic updates require a Developer ID signed app";
@@ -823,6 +825,7 @@
 "Enter a whole number from 0 to 100" = "Enter a whole number from 0 to 100";
 "Enter a worktree name." = "Enter a worktree name.";
 "Enter an SSH host: a ~/.ssh/config alias, a host name, or an address" = "Enter an SSH host: a ~/.ssh/config alias, a host name, or an address";
+"Enter at most %lld pairing addresses" = "Enter at most %lld pairing addresses";
 "Enter the password to test logging in with it." = "Enter the password to test logging in with it.";
 "Enter the proxy's host name or address, without http://" = "Enter the proxy's host name or address, without http://";
 "Enter the user name for this password" = "Enter the user name for this password";
@@ -1361,7 +1364,6 @@
 "Older sessions" = "Older sessions";
 "On" = "On";
 "On the other computer, open Settings → Servers, turn on Allow clients, and copy its pairing link. Both computers must reach each other on the network or through a VPN." = "On the other computer, open Settings → Servers, turn on Allow clients, and copy its pairing link. Both computers must reach each other on the network or through a VPN.";
-"Once a day, tells muxy.app the app version, operating system, and processor type, so we can count active installs per version. Nothing identifies you or this computer. Starting Muxy with DO_NOT_TRACK=1 also turns it off." = "Once a day, tells muxy.app the app version, operating system, and processor type, so we can count active installs per version. Nothing identifies you or this computer. Starting Muxy with DO_NOT_TRACK=1 also turns it off.";
 "One terminal, any client" = "One terminal, any client";
 "Only hidden files. Type . to list them." = "Only hidden files. Type . to list them.";
 "Only within this computer" = "Only within this computer";
@@ -1403,6 +1405,7 @@
 "Optical Disc Fill" = "Optical Disc Fill";
 "Option as Alt" = "Option as Alt";
 "Option-Return inserts a new line." = "Option-Return inserts a new line.";
+"Optional IP or host name to put first in new pairing codes, such as an office LAN or VPN IP." = "Optional IP or host name to put first in new pairing codes, such as an office LAN or VPN IP.";
 "Optional setup commands: add setup to .muxy/worktree.json in the project or $XDG_CONFIG_HOME/muxy/worktree.json (defaults to ~/.config/muxy/worktree.json)." = "Optional setup commands: add setup to .muxy/worktree.json in the project or $XDG_CONFIG_HOME/muxy/worktree.json (defaults to ~/.config/muxy/worktree.json).";
 "Optional teardown commands (review before enabling):" = "Optional teardown commands (review before enabling):";
 "Orange" = "Orange";
@@ -1432,6 +1435,7 @@
 "Paired with %@" = "Paired with %@";
 "Paired with the other computer." = "Paired with the other computer.";
 "Pairing Link" = "Pairing Link";
+"Pairing address" = "Pairing address";
 "Pairing code" = "Pairing code";
 "Pairing link copied" = "Pairing link copied";
 "Pairing… It is saved when it finishes, even if you close this form." = "Pairing… It is saved when it finishes, even if you close this form.";
@@ -1498,7 +1502,6 @@
 "Previous Tab" = "Previous Tab";
 "Previous match" = "Previous match";
 "Previous screenshot" = "Previous screenshot";
-"Privacy" = "Privacy";
 "Productivity" = "Productivity";
 "Profile name" = "Profile name";
 "Profiles" = "Profiles";
@@ -1776,7 +1779,6 @@
 "Send CSI sequence" = "Send CSI sequence";
 "Send Escape sequence" = "Send Escape sequence";
 "Send Without Enter" = "Send Without Enter";
-"Send an anonymous daily ping" = "Send an anonymous daily ping";
 "Send it" = "Send it";
 "Send it where it's needed" = "Send it where it's needed";
 "Send mouse events to terminal programs that request them. Hold Shift to select text instead." = "Send mouse events to terminal programs that request them. Hold Shift to select text instead.";
@@ -2183,6 +2185,7 @@
 "Use Command, Control, or Option with a supported key" = "Use Command, Control, or Option with a supported key";
 "Use Composer Panel" = "Use Composer Panel";
 "Use Control or Alt with a supported key." = "Use Control or Alt with a supported key.";
+"Use DNS names or IPv4 addresses, without ports" = "Use DNS names or IPv4 addresses, without ports";
 "Use Default" = "Use Default";
 "Use Default for %@" = "Use Default for %@";
 "Use Floating Composer" = "Use Floating Composer";
